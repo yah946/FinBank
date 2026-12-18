@@ -1,0 +1,29 @@
+from typing import List
+from typing import Optional
+from enum import Enum
+from sqlalchemy import Enum as SQLAlchemyEnum
+from decimal import Decimal
+from sqlalchemy import Numeric
+from sqlalchemy import ForeignKey
+from sqlalchemy import String
+from sqlalchemy import DateTime
+from datetime import datetime
+from sqlalchemy import func
+from sqlalchemy.orm import DeclarativeBase
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+from typing import TYPE_CHECKING
+from fin_bank.core.base import Base
+
+if TYPE_CHECKING:
+    from fin_bank.models.Transaction import Transaction
+    from fin_bank.models.Account import Account
+
+class Deposit(Base):
+    __tablename__ = 'deposits'
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    transaction_id: Mapped[int] = mapped_column(ForeignKey('transactions.id'), unique=True,nullable=False)
+    account_id: Mapped[int] = mapped_column(ForeignKey('accounts.id'))
+
+    transaction:Mapped["Transaction"] = relationship(back_populates='deposit')
+    account: Mapped["Account"] = relationship(back_populates='deposits')
