@@ -1,5 +1,6 @@
-from datatime import datetime
+from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, EmailStr
+from fin_bank.models.User import UserStatus
 
 class UserCreate(BaseModel):
     first_name:str = Field(min_length=3,max_length=10)
@@ -7,6 +8,7 @@ class UserCreate(BaseModel):
     email:EmailStr
     password: str = Field(min_length=8, max_length=128)
     status:UserStatus
+    role_id: int
 
 class UserUpdate(BaseModel):
     first_name:str | None = Field(default=None, min_length=3,max_length=10)
@@ -15,7 +17,7 @@ class UserUpdate(BaseModel):
     password: str | None = Field(default=None, min_length=8, max_length=128)
     status:UserStatus | None = Field(default=None, )
 
-class UserRead(BaseModel):
+class UserResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: int
@@ -24,5 +26,12 @@ class UserRead(BaseModel):
     email:EmailStr
     status:UserStatus
     role_id:int
-    created_at: datatime
-    updated_at: datatime
+    created_at: datetime
+    updated_at: datetime
+
+class PaginatedResponse(BaseModel):
+    items: list[UserResponse]
+    total: int
+    page: int
+    size: int
+    pages: int

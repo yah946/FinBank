@@ -1,4 +1,4 @@
-from datatime import datetime
+from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field
 from decimal import Decimal
 
@@ -14,4 +14,4 @@ class TransactionRead(BaseModel):
     type: TransactionType
     amount: Decimal
     reason: str|None
-    created_at: datatime
+    created_at: datetime

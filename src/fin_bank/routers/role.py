@@ -15,28 +15,28 @@ async def create_role(data: RoleCreate, service: RoleService = Depends(get_role_
 # ----------------------------------
 # Display Spesific Role
 # -----------------------------------
-# @router.get("/{id}", response_model=RoleResponse, status_code=status.HTTP_200_OK)
-# async def get_role(id: int, service: RoleService = Depends(get_role_service)):
-#     role = await service.show(id)
-#     return role
+@router.get("/{id}", response_model=RoleResponse, status_code=status.HTTP_200_OK)
+async def get_role(id: int, service: RoleService = Depends(get_role_service)):
+    role = await service.show(id)
+    return role
 # # ----------------------------------
 # # Display All Roles
 # # -----------------------------------
-# @router.get("/", response_model=Sequence[RoleResponse], status_code=status.HTTP_200_OK)
-# async def get_all(service: RoleService = Depends(get_role_service)):
-#     roles = await service.index()
-#     return roles
+@router.get("/", response_model=Sequence[RoleResponse], status_code=status.HTTP_200_OK)
+async def get_all(service: RoleService = Depends(get_role_service)):
+    roles = await service.index()
+    return roles
 # # ----------------------------------
 # # Update existed Role
 # # -----------------------------------
-# @router.patch("/{id}", response_model=RoleResponse, status_code=status.HTTP_200_OK)
-# async def update_role(id: int, data: RoleUpdate, service: RoleService = Depends(get_role_service)):
-#     role = await service.update(id)
-#     return role
+@router.patch("/{id}", response_model=RoleResponse, status_code=status.HTTP_200_OK)
+async def update_role(id: int, data: RoleUpdate, service: RoleService = Depends(get_role_service)):
+    role = await service.update(id,data)
+    return role
 # # ----------------------------------
 # # Delete Role
 # # -----------------------------------
-# @router.delete("/{id}", status_code=status.HTTP_204_NO_CONTENT)
-# async def delete_role(id: int, service: RoleService = Depends(get_role_service))->None:
-#     await service.delete(id)
+@router.delete("/{id}", status_code=status.HTTP_204_NO_CONTENT)
+async def delete_role(id: int, service: RoleService = Depends(get_role_service))->None:
+    await service.delete(id)
     
