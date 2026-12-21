@@ -17,7 +17,7 @@ class UserService():
     def __init__(self,repository: UserRepository):
         self.repository = repository
 
-    async def get_all(self, page:int, size:int):
+    async def index(self, page:int, size:int):
         offset = (page-1)*size
 
         users = await self.repository.get_all(offset=offset,limit=size)
@@ -36,7 +36,7 @@ class UserService():
         email = await self.repository.get_by_email(data.email)
         if email:
             raise ValueError("Email already exists")
-        hashed_password = bcrypt.hashpw(data.password, bcrypt.gensalt(rounds=12))
+        hashed_password = bcrypt.hashpw(data.password.encode("utf-8"),bcrypt.gensalt(rounds=12)).decode("utf-8")
         user = UserMapper.to_model(data,hashed_password)
         user = await self.repository.create(user)
         return UserMapper.to_read(user)

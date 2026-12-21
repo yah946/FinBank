@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from fin_bank.routers import role, user
+from fin_bank.routers import role, user, account
 
 app = FastAPI(
     title="Fin Bank API",
@@ -15,3 +15,4 @@ def home():
 
 app.include_router(role.router)
 app.include_router(user.router)
+app.include_router(account.router)

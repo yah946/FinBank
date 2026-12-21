@@ -1,5 +1,5 @@
 from collections.abc import Sequence
-from sqlalchemy import select
+from sqlalchemy import select, func
 from fastapi import Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -19,15 +19,15 @@ class UserRepository:
         return user
     
     async def get_all(self, offset:int, limit:int)->Sequence[User]|None:
-        result = await self.session.execute(select(User).order_by(User.created_at.desc().offset(offset).limit(limit)))
-        return result.scalars.all()
+        result = await self.session.execute(select(User).order_by(User.created_at.desc()).offset(offset).limit(limit))
+        return result.scalars().all()
     
     async def count(self) -> int:
         result = await self.session.execute(select(func.count()).select_from(User))
         return result.scalar_one()
     
     async def get_by_id(self, id: int)->User|None:
-        return await session.get(User,id)
+        return await self.session.get(User,id)
     
     async def get_by_email(self,email:str)->User|None:
         result = await self.session.execute(select(User).where(User.email == email))

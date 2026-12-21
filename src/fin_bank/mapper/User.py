@@ -31,7 +31,7 @@ class UserMapper:
         for key, value in fields.items():
             setattr(user, key, value)
                 
-        return entity
+        return user
         
     @staticmethod
     def to_read(user: User) -> UserResponse:
@@ -41,4 +41,4 @@ class UserMapper:
     @staticmethod
     def to_read_list(users: Sequence[User]) -> Sequence[UserResponse]:
         """Convert a list of User ORM entities into a list of UserResponse DTOs."""
-        return [to_read(user) for user in users]
+        return [UserMapper.to_read(user) for user in users]

@@ -5,7 +5,7 @@ class AssignmentCreate(BaseModel):
     client_id: int
     manager_id: int
     
-class AssignmentRead(BaseModel):
+class AssignmentResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: int
