@@ -1,5 +1,6 @@
 from collections.abc import Sequence
 from sqlalchemy import select, func
+from sqlalchemy.orm import selectinload
 from fastapi import Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -30,7 +31,8 @@ class UserRepository:
         return await self.session.get(User,id)
     
     async def get_by_email(self,email:str)->User|None:
-        result = await self.session.execute(select(User).where(User.email == email))
+        stmt = select(User).options(selectinload(User.role)).where(User.email == email)
+        result = await self.session.execute(stmt)
         return result.scalar_one_or_none()
     
     async def update(self, user: User)->User:

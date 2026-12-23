@@ -22,8 +22,8 @@ class Deposit(Base):
     __tablename__ = 'deposits'
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    transaction_id: Mapped[int] = mapped_column(ForeignKey('transactions.id'), unique=True,nullable=False)
-    account_id: Mapped[int] = mapped_column(ForeignKey('accounts.id'))
+    transaction_id: Mapped[int] = mapped_column(ForeignKey("transactions.id", ondelete="CASCADE"), unique=True,nullable=False)
+    account_id: Mapped[int] = mapped_column(ForeignKey('accounts.id'),nullable=False)
 
     transaction:Mapped["Transaction"] = relationship(back_populates='deposit')
     account: Mapped["Account"] = relationship(back_populates='deposits')

@@ -1,6 +1,9 @@
 from fastapi import APIRouter, Depends, status, Query
 from collections.abc import Sequence
 
+from fin_bank.dependencies.auth import get_current_user
+from fin_bank.models.User import User
+
 from fin_bank.schemas.Account import AccountCreate, AccountResponse, AccountUpdate
 from fin_bank.services.AccountService import AccountService, get_account_service
 
@@ -8,7 +11,7 @@ from fin_bank.services.AccountService import AccountService, get_account_service
 router = APIRouter(prefix='/accounts',tags=["Accounts"])
 
 @router.get(path='/',response_model=Sequence[AccountResponse], status_code=status.HTTP_200_OK)
-async def get_all(service: AccountService = Depends(get_account_service)):
+async def get_all(current_user: User = Depends(get_current_user),service: AccountService = Depends(get_account_service)):
     return await service.index()
 
 @router.get(path='/client/{client_id}', response_model=Sequence[AccountResponse], status_code=status.HTTP_200_OK)

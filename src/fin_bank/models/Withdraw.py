@@ -23,8 +23,8 @@ class Withdraw(Base):
     __tablename__ = 'withdraws'
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    transaction_id: Mapped[int] = mapped_column(ForeignKey('transactions.id'), unique=True,nullable=False)
-    account_id: Mapped[int] = mapped_column(ForeignKey('accounts.id'))
+    transaction_id: Mapped[int] = mapped_column(ForeignKey("transactions.id", ondelete="CASCADE"), unique=True,nullable=False)
+    account_id: Mapped[int] = mapped_column(ForeignKey('accounts.id'),nullable=False)
 
     transaction:Mapped["Transaction"] = relationship(back_populates='withdraw')
     account: Mapped["Account"] = relationship(back_populates='withdraws')

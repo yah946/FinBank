@@ -14,7 +14,7 @@ class Assignment(Base):
     __tablename__ = 'assignments'
 
     def __repr__(self)->str:
-        return f"Assignment(client={self.client.fullname!r}, manager={self.manger.fullname!r})"
+        return f"Assignment(client={self.client.fullname!r}, manager={self.manager.fullname!r})"
 
     id: Mapped[int] = mapped_column(primary_key=True)
     client_id: Mapped[int] = mapped_column(ForeignKey('users.id'),nullable=False, unique=True)

@@ -9,6 +9,10 @@ class Setting(BaseSettings):
     POSTGRESQL_PORT:int = getenv("POSTGRESQL_PORT") 
     POSTGRESQL_DB:str = getenv("POSTGRESQL_DB") 
     DB_ECHO:bool = False
+    JWT_SECRET_KEY: str = getenv("JWT_SECRET_KEY")
+    JWT_ALGORITHM: str = getenv("JWT_ALGORITHM")
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = getenv("ACCESS_TOKEN_EXPIRE_MINUTES")
+    REFRESH_TOKEN_EXPIRE_MINUTES: int = getenv("REFRESH_TOKEN_EXPIRE_MINUTES")
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
     @property

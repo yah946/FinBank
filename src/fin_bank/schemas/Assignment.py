@@ -11,4 +11,4 @@ class AssignmentResponse(BaseModel):
     id: int
     client_id: int
     manager_id: int
-    Assignment_date: datetime
+    assignment_date: datetime
